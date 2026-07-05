@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#08111f"/>
+      <stop offset=".52" stop-color="#15243a"/>
+      <stop offset="1" stop-color="#05070b"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#d7aa45"/>
+      <stop offset="1" stop-color="#ff8a25"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="950" cy="120" r="260" fill="#d7aa45" opacity=".12"/>
+  <path d="M0 430 110 270l100 70 140-180 210 250 120-130 130 150 120-95 270 130v165H0Z" fill="#7f8ea5" opacity=".38"/>
+  <path d="M0 506c150-80 291-72 422 23 88 63 175 70 262 20 150-86 321-84 516 6v75H0Z" fill="#05070b"/>
+  <path d="M240 515c118-103 255-103 410 0" fill="none" stroke="#d7aa45" stroke-width="16" stroke-linecap="round" stroke-dasharray="40 34"/>
+  <g transform="translate(735 365)">
+    <path d="M36 92c52 18 239 18 306 0 20-5 18-20-4-25-76-14-225-14-298 0-23 5-25 20-4 25Z" fill="#000" opacity=".35"/>
+    <path d="M45 62c15-34 40-51 74-51h105c35 0 65 16 90 48l42 8c23 4 35 19 35 44H18c0-24 9-41 27-49Z" fill="url(#gold)"/>
+    <path d="M127 23h80c29 0 54 12 75 36H93c8-21 19-36 34-36Z" fill="#fff" opacity=".2"/>
+    <path d="M133 31h53l-5 28h-79c6-14 17-28 31-28ZM199 31h15c20 0 37 9 52 28h-72l5-28Z" fill="#08111f"/>
+    <circle cx="98" cy="113" r="28" fill="#05070b" stroke="#3d4452" stroke-width="8"/>
+    <circle cx="294" cy="113" r="28" fill="#05070b" stroke="#3d4452" stroke-width="8"/>
+  </g>
+  <text x="76" y="166" fill="#d7aa45" font-family="Arial, sans-serif" font-size="34" font-weight="700">Mahadev Tour &amp; Travels</text>
+  <text x="76" y="276" fill="#ffffff" font-family="Arial, sans-serif" font-size="78" font-weight="800">Your Journey,</text>
+  <text x="76" y="362" fill="#ffffff" font-family="Arial, sans-serif" font-size="78" font-weight="800">Our Responsibility</text>
+  <text x="80" y="430" fill="#b9c4d6" font-family="Arial, sans-serif" font-size="34">Premium Tours Across Rajasthan &amp; India</text>
+</svg>

@@ -1,0 +1,17 @@
+{
+  "name": "Mahadev Tour & Travels",
+  "short_name": "Mahadev Travels",
+  "description": "Premium tour, taxi and travel booking across Rajasthan and India.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#08111f",
+  "theme_color": "#08111f",
+  "icons": [
+    {
+      "src": "./assets/mahadev-logo-transparent-small.png",
+      "sizes": "320x320",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
