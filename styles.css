@@ -1,19 +1,23 @@
 :root {
   color-scheme: dark;
-  --navy: #08111f;
-  --navy-2: #111d32;
-  --ink: #f8fbff;
-  --muted: #b9c4d6;
-  --gold: #d7aa45;
-  --saffron: #ff8a25;
-  --orange: #f46b35;
-  --gray: #7f8ea5;
+  --navy: #060d1a;
+  --navy-2: #111f35;
+  --ink: #fbfdff;
+  --muted: #c3ccda;
+  --gold: #e6b958;
+  --gold-2: #ffda86;
+  --saffron: #ff8f2a;
+  --orange: #f25a2b;
+  --teal: #36d1bd;
+  --rose: #ff6b7d;
+  --gray: #8c9bb0;
   --black: #030509;
   --white: #ffffff;
-  --glass: rgba(255, 255, 255, 0.09);
-  --glass-strong: rgba(255, 255, 255, 0.16);
-  --stroke: rgba(255, 255, 255, 0.16);
-  --shadow: 0 22px 70px rgba(0, 0, 0, 0.42);
+  --glass: rgba(255, 255, 255, 0.105);
+  --glass-strong: rgba(255, 255, 255, 0.18);
+  --stroke: rgba(255, 255, 255, 0.18);
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.46);
+  --section-gap: clamp(64px, 8vw, 112px);
   --radius: 8px;
   --max: 1220px;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -25,20 +29,24 @@
 
 html {
   scroll-behavior: smooth;
+  text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  min-width: 320px;
+  min-width: 0;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--ink);
   background:
-    radial-gradient(circle at 12% 4%, rgba(255, 138, 37, 0.22), transparent 31rem),
-    radial-gradient(circle at 86% 8%, rgba(215, 170, 69, 0.2), transparent 25rem),
-    linear-gradient(145deg, #050912, var(--navy) 42%, #151922 100%);
+    radial-gradient(circle at 14% 4%, rgba(255, 143, 42, 0.24), transparent 32rem),
+    radial-gradient(circle at 86% 10%, rgba(54, 209, 189, 0.14), transparent 28rem),
+    radial-gradient(circle at 55% 74%, rgba(230, 185, 88, 0.12), transparent 36rem),
+    linear-gradient(145deg, #02060d 0%, var(--navy) 42%, #151319 100%);
   background-size: 160% 160%;
   animation: backgroundShift 18s ease-in-out infinite alternate;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 body.light-mode {
@@ -47,14 +55,15 @@ body.light-mode {
   --navy-2: #edf2f7;
   --ink: #07111f;
   --muted: #4c5b70;
-  --glass: rgba(255, 255, 255, 0.72);
-  --glass-strong: rgba(255, 255, 255, 0.86);
+  --glass: rgba(255, 255, 255, 0.78);
+  --glass-strong: rgba(255, 255, 255, 0.9);
   --stroke: rgba(8, 17, 31, 0.14);
   --shadow: 0 22px 70px rgba(31, 45, 65, 0.16);
   background:
     radial-gradient(circle at 10% 8%, rgba(255, 138, 37, 0.17), transparent 30rem),
-    radial-gradient(circle at 86% 6%, rgba(31, 92, 128, 0.14), transparent 28rem),
-    linear-gradient(145deg, #ffffff, #eef4f8 48%, #fff8ec);
+    radial-gradient(circle at 86% 6%, rgba(54, 209, 189, 0.15), transparent 28rem),
+    radial-gradient(circle at 45% 76%, rgba(230, 185, 88, 0.16), transparent 32rem),
+    linear-gradient(145deg, #ffffff, #eef5f8 48%, #fff7ea);
 }
 
 body.menu-open {
@@ -64,6 +73,10 @@ body.menu-open {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+* {
+  min-width: 0;
 }
 
 button,
@@ -81,6 +94,11 @@ img,
 svg {
   display: block;
   max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(230, 185, 88, 0.86);
+  outline-offset: 3px;
 }
 
 #particle-field {
@@ -111,7 +129,7 @@ svg {
   position: sticky;
   top: 0;
   z-index: 100;
-  padding: 14px clamp(14px, 3vw, 32px);
+  padding: max(10px, env(safe-area-inset-top)) clamp(10px, 3vw, 32px) 10px;
 }
 
 .nav-shell {
@@ -124,7 +142,7 @@ svg {
   padding: 10px 12px;
   border: 1px solid var(--stroke);
   border-radius: 8px;
-  background: rgba(8, 17, 31, 0.62);
+  background: linear-gradient(135deg, rgba(8, 17, 31, 0.78), rgba(8, 17, 31, 0.5));
   backdrop-filter: blur(22px);
   box-shadow: var(--shadow);
 }
@@ -137,7 +155,7 @@ svg {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  min-width: max-content;
+  min-width: 0;
 }
 
 .brand-mark {
@@ -186,7 +204,7 @@ svg {
 
 .nav-links a:hover,
 .nav-links a.active {
-  color: var(--gold);
+  color: var(--gold-2);
 }
 
 .nav-actions {
@@ -276,7 +294,7 @@ svg {
 .button.primary,
 .nav-book {
   color: #111;
-  background: linear-gradient(135deg, var(--gold), var(--saffron));
+  background: linear-gradient(135deg, var(--gold-2), var(--gold) 48%, var(--saffron));
   border-color: rgba(255, 255, 255, 0.22);
 }
 
@@ -286,7 +304,7 @@ svg {
 
 .button.call {
   color: #fff;
-  background: linear-gradient(135deg, #1d7d74, #43b481);
+  background: linear-gradient(135deg, #0d7770, var(--teal));
 }
 
 .hero {
@@ -308,8 +326,9 @@ svg {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(12, 24, 43, 0.2), rgba(6, 9, 16, 0.96)),
-    radial-gradient(circle at 48% 24%, rgba(215, 170, 69, 0.22), transparent 26rem);
+    linear-gradient(180deg, rgba(12, 24, 43, 0.22), rgba(6, 9, 16, 0.96)),
+    radial-gradient(circle at 47% 22%, rgba(255, 218, 134, 0.22), transparent 24rem),
+    radial-gradient(circle at 78% 36%, rgba(54, 209, 189, 0.12), transparent 22rem);
 }
 
 .shiva-aura {
@@ -489,8 +508,8 @@ svg {
   padding: 0 12px;
   border-radius: 8px;
   border: 1px solid rgba(215, 170, 69, 0.32);
-  color: var(--gold);
-  background: rgba(215, 170, 69, 0.08);
+  color: var(--gold-2);
+  background: rgba(230, 185, 88, 0.1);
   font-weight: 800;
   font-size: 0.8rem;
   text-transform: uppercase;
@@ -573,7 +592,7 @@ svg {
 }
 
 .section {
-  padding: 92px 0;
+  padding: var(--section-gap) 0;
 }
 
 .section-heading {
@@ -583,7 +602,7 @@ svg {
 
 .section-heading h2 {
   margin: 16px 0 12px;
-  font-size: clamp(2rem, 4vw, 4.4rem);
+  font-size: clamp(2rem, 4vw, 4.3rem);
   line-height: 1;
   letter-spacing: 0;
 }
@@ -607,7 +626,7 @@ svg {
   padding: 20px;
   border: 1px solid var(--stroke);
   border-radius: var(--radius);
-  background: var(--glass);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.055));
   backdrop-filter: blur(18px);
   box-shadow: var(--shadow);
 }
@@ -656,7 +675,9 @@ svg {
 .map-embed {
   border: 1px solid var(--stroke);
   border-radius: var(--radius);
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.055));
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.145), rgba(255, 255, 255, 0.055)),
+    radial-gradient(circle at 20% 0%, rgba(230, 185, 88, 0.08), transparent 18rem);
   backdrop-filter: blur(20px);
   box-shadow: var(--shadow);
 }
@@ -745,7 +766,7 @@ svg {
   padding: 0 9px;
   border-radius: 8px;
   color: #111;
-  background: var(--gold);
+  background: linear-gradient(135deg, var(--gold-2), var(--gold));
   font-weight: 800;
   font-size: 0.82rem;
 }
@@ -754,7 +775,7 @@ svg {
   position: absolute;
   top: 28px;
   right: 28px;
-  background: #4ad492;
+  background: linear-gradient(135deg, #61f0c2, var(--teal));
 }
 
 .spec-grid {
@@ -943,6 +964,10 @@ textarea {
   outline: none;
 }
 
+select {
+  text-overflow: ellipsis;
+}
+
 textarea {
   min-height: 94px;
   resize: vertical;
@@ -1048,7 +1073,7 @@ textarea:focus {
 }
 
 .fare-stats .grand-total {
-  background: linear-gradient(135deg, rgba(215, 170, 69, 0.24), rgba(255, 138, 37, 0.2));
+  background: linear-gradient(135deg, rgba(255, 218, 134, 0.28), rgba(255, 143, 42, 0.2));
 }
 
 .service-grid {
@@ -1066,7 +1091,7 @@ textarea:focus {
   display: grid;
   place-items: center;
   color: #111;
-  background: linear-gradient(135deg, var(--gold), var(--saffron));
+  background: linear-gradient(135deg, var(--gold-2), var(--gold), var(--saffron));
   font-weight: 900;
 }
 
@@ -1089,7 +1114,7 @@ textarea:focus {
 .wizard-progress .active,
 .wizard-progress .done {
   color: #111;
-  background: linear-gradient(135deg, var(--gold), var(--saffron));
+  background: linear-gradient(135deg, var(--gold-2), var(--gold), var(--saffron));
 }
 
 .wizard-step {
@@ -1180,11 +1205,11 @@ textarea:focus {
   color: #111;
   font-weight: 900;
   font-size: 1.3rem;
-  background: linear-gradient(135deg, var(--gold), var(--saffron));
+  background: linear-gradient(135deg, var(--gold-2), var(--gold), var(--saffron));
 }
 
 .driver-card span {
-  color: #4ad492;
+  color: var(--teal);
 }
 
 .progress-line {
@@ -1200,7 +1225,7 @@ textarea:focus {
   width: 58%;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--gold), var(--saffron), #4ad492);
+  background: linear-gradient(90deg, var(--gold-2), var(--saffron), var(--teal));
   transition: width 600ms var(--ease);
 }
 
@@ -1223,11 +1248,11 @@ textarea:focus {
 .status-timeline .done,
 .status-timeline .active {
   color: #111;
-  background: var(--gold);
+  background: var(--gold-2);
 }
 
 .status-timeline .active {
-  background: #4ad492;
+  background: var(--teal);
 }
 
 .gallery-grid {
@@ -1328,7 +1353,7 @@ textarea:focus {
 .chat-message.user {
   margin-left: auto;
   color: #111;
-  background: var(--gold);
+  background: linear-gradient(135deg, var(--gold-2), var(--gold));
 }
 
 .chat-input {
@@ -1466,7 +1491,7 @@ textarea:focus {
 }
 
 .social-feed span {
-  color: var(--gold);
+  color: var(--gold-2);
 }
 
 .legal {
@@ -1536,10 +1561,28 @@ textarea:focus {
   100% { box-shadow: 0 0 0 12px rgba(215, 170, 69, 0); }
 }
 
+@media (min-width: 1440px) {
+  :root {
+    --max: 1320px;
+  }
+
+  .hero {
+    min-height: 880px;
+  }
+
+  .fleet-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .gallery-grid {
+    grid-auto-rows: 220px;
+  }
+}
+
 @media (max-width: 1120px) {
   .nav-links {
     position: fixed;
-    inset: 92px 18px auto;
+    inset: 88px 14px auto;
     max-height: calc(100svh - 116px);
     overflow: auto;
     display: grid;
@@ -1566,6 +1609,12 @@ textarea:focus {
     pointer-events: auto;
   }
 
+  .nav-links a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
   .menu-button {
     display: inline-grid;
   }
@@ -1586,6 +1635,27 @@ textarea:focus {
   .metric-band,
   .service-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 980px) {
+  .fleet-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fare-layout,
+  .booking-layout,
+  .contact-layout,
+  .ai-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-summary {
+    position: static;
+  }
+
+  .footer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1612,7 +1682,7 @@ textarea:focus {
   .hero {
     min-height: 820px;
     align-items: start;
-    padding-top: 86px;
+    padding: 78px clamp(14px, 5vw, 28px) 48px;
   }
 
   .hero-content {
@@ -1621,7 +1691,8 @@ textarea:focus {
 
   .shiva-aura {
     top: 15%;
-    right: -12%;
+    right: -18%;
+    width: min(46vw, 230px);
   }
 
   .mountain {
@@ -1669,11 +1740,68 @@ textarea:focus {
   .section,
   .metric-band,
   .footer {
-    width: min(100% - 24px, var(--max));
+    width: min(100% - 20px, var(--max));
+  }
+
+  .section {
+    padding: clamp(52px, 14vw, 78px) 0;
+  }
+
+  .site-header {
+    padding-inline: 8px;
+  }
+
+  .nav-shell {
+    min-height: 60px;
+    padding: 8px;
+  }
+
+  .brand {
+    gap: 7px;
+  }
+
+  .brand strong {
+    font-size: 0.92rem;
+  }
+
+  .brand-mark {
+    width: 44px;
+    height: 44px;
+  }
+
+  .icon-button {
+    width: 38px;
+    height: 38px;
+  }
+
+  .nav-links {
+    inset: 78px 10px auto;
+    grid-template-columns: 1fr;
+    max-height: calc(100svh - 92px);
   }
 
   .hero h1 {
-    font-size: clamp(2.8rem, 18vw, 5rem);
+    font-size: clamp(2.45rem, 15vw, 4.5rem);
+    line-height: 0.96;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .hero {
+    min-height: 760px;
+  }
+
+  .hero-tools,
+  .trust-strip {
+    align-items: stretch;
+  }
+
+  .trust-strip span,
+  .sound-toggle {
+    width: 100%;
+    justify-content: center;
   }
 
   .hero-actions .button {
@@ -1711,12 +1839,69 @@ textarea:focus {
   .gallery-grid {
     display: grid;
     grid-template-columns: 1fr;
+    grid-auto-rows: 230px;
   }
 
   .gallery-item.wide,
   .gallery-item.tall {
     grid-column: span 1;
     grid-row: span 1;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand strong {
+    display: none;
+  }
+
+  .hero {
+    min-height: 720px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.15rem, 14vw, 3.4rem);
+  }
+
+  .section-heading h2 {
+    font-size: clamp(1.75rem, 10vw, 2.4rem);
+  }
+
+  .vehicle-card,
+  .package-card,
+  .service-card,
+  .review-card,
+  .dashboard-panel,
+  .chat-panel,
+  .fare-form,
+  .fare-output,
+  .booking-wizard,
+  .booking-summary,
+  .tracking-board,
+  .blog-card {
+    padding: 14px;
+  }
+
+  .gallery-grid {
+    grid-auto-rows: 210px;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero {
+    min-height: 620px;
+    padding-top: 52px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 8vw, 4.8rem);
+  }
+
+  .mountain {
+    bottom: 20%;
+  }
+
+  .road-wrap {
+    height: 48%;
   }
 }
 
