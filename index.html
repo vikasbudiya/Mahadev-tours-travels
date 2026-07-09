@@ -80,6 +80,7 @@
           <a href="#services">Services</a>
           <a href="#pricing">Pricing</a>
           <a href="#track">Track Booking</a>
+          <a href="#bookings">Bookings</a>
           <a href="#gallery">Gallery</a>
           <a href="#reviews">Reviews</a>
           <a href="#about">About</a>
@@ -146,7 +147,7 @@
             <a class="button primary" href="#booking">Book Now</a>
             <a class="button secondary" href="#fleet">View Fleet</a>
             <a class="button ghost" href="#pricing">Get Quote</a>
-            <a class="button call" href="tel:+916367235277">Call Now</a>
+            <a class="button call" href="tel:+919664361414">Call Now</a>
           </div>
           <div class="hero-tools">
             <button type="button" class="sound-toggle" data-sound-toggle aria-pressed="false">
@@ -258,32 +259,96 @@
         <div class="service-grid" data-service-grid></div>
       </section>
 
+      <section class="section revenue-section" data-section>
+        <div class="section-heading">
+          <span>High Value Bookings</span>
+          <h2>Fast quote paths for the trips that matter most.</h2>
+          <p>Choose a service and the booking form will prefill the right enquiry type, helping our team respond with a sharper quote.</p>
+        </div>
+        <div class="revenue-grid">
+          <article class="revenue-card">
+            <span>Wedding Fleet</span>
+            <h3>Guest pickup, convoy routes and premium cars.</h3>
+            <p>Airport arrivals, hotel transfers, bride/groom cars, late-night drops and family coordination.</p>
+            <button type="button" data-book-service="Wedding Transportation" data-book-vehicle="Mercedes Benz E-Class">Plan Wedding Cars</button>
+          </article>
+          <article class="revenue-card">
+            <span>Corporate Monthly</span>
+            <h3>Reliable office, client and executive travel.</h3>
+            <p>Monthly billing, fixed pickup plans, verified drivers, client visit support and airport movement.</p>
+            <button type="button" data-book-service="Corporate Travel" data-book-vehicle="Innova Crysta">Request Corporate Quote</button>
+          </article>
+          <article class="revenue-card">
+            <span>Pilgrimage Groups</span>
+            <h3>Temple routes with senior-friendly support.</h3>
+            <p>Khatu Shyam, Salasar, Nathdwara, Char Dham, Vaishno Devi and custom darshan planning.</p>
+            <button type="button" data-book-service="Religious / Pilgrimage Tour" data-book-vehicle="Tempo Traveller">Book Pilgrimage Trip</button>
+          </article>
+          <article class="revenue-card">
+            <span>Airport & Station</span>
+            <h3>On-time pickup and drop with live coordination.</h3>
+            <p>Flight or train details, luggage planning, driver contact sharing and 24x7 owner support.</p>
+            <button type="button" data-book-service="Airport / Railway Pickup" data-book-vehicle="Swift Dzire">Schedule Pickup</button>
+          </article>
+        </div>
+      </section>
+
       <section class="section booking-section" id="booking" data-section>
         <div class="section-heading">
-          <span>Booking System</span>
-          <h2>Book in minutes with a guided trip summary.</h2>
-          <p>Customer details, route, date, passengers, vehicle, coupon, payment mode and instant confirmation.</p>
+          <span>Booking Desk</span>
+          <h2>Send a complete trip enquiry in minutes.</h2>
+          <p>Share your customer details, route, service type, vehicle, schedule and preferences. The form creates a ready WhatsApp message for Anil Saran and Mahesh Khawa.</p>
         </div>
         <div class="booking-layout">
           <form class="booking-wizard" data-booking-form>
             <div class="wizard-progress" data-wizard-progress>
-              <span class="active">1</span><span>2</span><span>3</span><span>4</span>
+              <span class="active">1</span><span>2</span><span>3</span><span>4</span><span>5</span>
             </div>
             <div class="wizard-step active" data-step="0">
-              <label>Full Name <input name="name" required placeholder="Your name"></label>
-              <label>Phone <input name="phone" required placeholder="Your mobile number"></label>
-              <label>Email <input name="email" type="email" placeholder="you@example.com"></label>
+              <label>Full Name <input name="name" required autocomplete="name" placeholder="Your name"></label>
+              <label>Mobile Number <input name="phone" required inputmode="tel" autocomplete="tel" placeholder="Your mobile number"></label>
+              <label>Email <input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+              <label>City / Area <input name="city" required autocomplete="address-level2" placeholder="Jaipur, Jodhpur, Udaipur"></label>
             </div>
             <div class="wizard-step" data-step="1">
-              <label>Pickup <input name="bookPickup" value="Jaipur Airport"></label>
-              <label>Destination <input name="bookDestination" value="Udaipur City Palace"></label>
-              <label>Date <input name="date" type="date"></label>
-              <label>Time <input name="time" type="time" value="09:00"></label>
+              <label>Service Required
+                <select name="serviceType" required>
+                  <option value="">Select service</option>
+                  <option>Religious / Pilgrimage Tour</option>
+                  <option>Family Tour</option>
+                  <option>Wedding Transportation</option>
+                  <option>Corporate Travel</option>
+                  <option>Airport / Railway Pickup</option>
+                  <option>Outstation Taxi</option>
+                  <option>Rajasthan Tour Package</option>
+                  <option>All India Tour</option>
+                  <option>Custom Tour Package</option>
+                </select>
+              </label>
+              <label>Pickup Address <input name="bookPickup" required value="Jaipur Airport" placeholder="Pickup point or full address"></label>
+              <label>Destination <input name="bookDestination" required value="Udaipur City Palace" placeholder="Destination city / temple / hotel"></label>
+              <label>Stops / Places to Visit <textarea name="stopsDetail" placeholder="Ajmer, Pushkar, Nathdwara, hotel pickup, sightseeing stops"></textarea></label>
             </div>
             <div class="wizard-step" data-step="2">
-              <label>Passengers <input name="passengers" type="number" min="1" value="4"></label>
+              <label>Trip Type
+                <select name="bookTripType" required>
+                  <option>One Way</option>
+                  <option>Round Trip</option>
+                  <option>Local Sightseeing</option>
+                  <option>Multi-Day Tour</option>
+                  <option>Monthly / Corporate Duty</option>
+                </select>
+              </label>
+              <label>Pickup Date <input name="date" required type="date"></label>
+              <label>Pickup Time <input name="time" required type="time" value="09:00"></label>
+              <label>Return Date <input name="returnDate" type="date"></label>
+              <label>Number of Days <input name="bookDays" type="number" min="1" value="1"></label>
+            </div>
+            <div class="wizard-step" data-step="3">
+              <label>Passengers <input name="passengers" required type="number" min="1" value="4"></label>
+              <label>Luggage Bags <input name="luggage" type="number" min="0" value="2"></label>
               <label>Vehicle
-                <select name="bookVehicle">
+                <select name="bookVehicle" required>
                   <option>Innova Crysta</option>
                   <option>Swift Dzire</option>
                   <option>Hyundai Creta</option>
@@ -299,12 +364,29 @@
                   <option>Land Rover Defender</option>
                 </select>
               </label>
-              <label>Special Requests <textarea name="requests" placeholder="Child seat, temple stop, luggage details"></textarea></label>
+              <label>Driver / Comfort Needs
+                <select name="comfortNeed">
+                  <option>Standard clean car</option>
+                  <option>Premium car with extra comfort</option>
+                  <option>Senior citizen friendly driver</option>
+                  <option>Wedding decorated car</option>
+                  <option>Corporate billing support</option>
+                </select>
+              </label>
             </div>
-            <div class="wizard-step" data-step="3">
-              <label>Coupon <input name="coupon" placeholder="MAHADEV10"></label>
+            <div class="wizard-step" data-step="4">
+              <label>Budget Range
+                <select name="budget">
+                  <option>Best price required</option>
+                  <option>Rs. 2,000 - Rs. 5,000</option>
+                  <option>Rs. 5,000 - Rs. 15,000</option>
+                  <option>Rs. 15,000 - Rs. 50,000</option>
+                  <option>Rs. 50,000+</option>
+                </select>
+              </label>
               <label>Payment
                 <select name="payment">
+                  <option>Pay after confirmation</option>
                   <option>UPI</option>
                   <option>Google Pay</option>
                   <option>PhonePe</option>
@@ -314,6 +396,17 @@
                   <option>Wallet</option>
                 </select>
               </label>
+              <label>Preferred Contact
+                <select name="contactPreference">
+                  <option>WhatsApp</option>
+                  <option>Phone Call</option>
+                  <option>SMS</option>
+                  <option>Email</option>
+                </select>
+              </label>
+              <label>Coupon <input name="coupon" placeholder="MAHADEV10"></label>
+              <label>Special Requests <textarea name="requests" placeholder="Child seat, temple stop, decorated car, invoice GST details, flight/train number"></textarea></label>
+              <label class="terms-check"><input name="consent" type="checkbox" required checked> I agree to be contacted by Mahadev Tour & Travels for this booking enquiry.</label>
               <div class="payment-logos" aria-label="Supported payments">
                 <span>UPI</span><span>GPay</span><span>PhonePe</span><span>Paytm</span><span>Cards</span><span>Razorpay</span><span>Stripe</span>
               </div>
@@ -326,14 +419,27 @@
           <aside class="booking-summary">
             <h3>Booking Summary</h3>
             <div data-booking-summary></div>
+            <div class="lead-status" data-lead-status>Complete the required fields to prepare a WhatsApp enquiry.</div>
             <div class="confirmation-tools">
-              <button type="button">Download Invoice</button>
-              <button type="button">Download Ticket</button>
-              <button type="button">Email Confirmation</button>
-              <button type="button">WhatsApp Confirmation</button>
+              <a class="lead-whatsapp" href="https://wa.me/919664361414" target="_blank" rel="noopener" data-whatsapp-lead>WhatsApp</a>
+              <button type="button" data-copy-booking>Copy Details</button>
+              <button type="button" data-print-booking>Print Summary</button>
             </div>
           </aside>
         </div>
+      </section>
+
+      <section class="section bookings-section" id="bookings" data-section>
+        <div class="section-heading">
+          <span>Confirmed Bookings</span>
+          <h2>Bookings confirmed from this website.</h2>
+          <p>When a visitor completes the form and clicks Confirm Booking, their booking is saved here on this device for quick follow-up.</p>
+        </div>
+        <div class="bookings-toolbar">
+          <strong data-booking-count>0 bookings</strong>
+          <button type="button" data-clear-bookings>Clear Saved Bookings</button>
+        </div>
+        <div class="bookings-list" data-confirmed-bookings></div>
       </section>
 
       <section class="section track-section" id="track" data-section>
@@ -458,14 +564,14 @@
         </div>
         <div class="contact-layout">
           <div class="contact-cards">
-            <a href="tel:+916367235277"><strong>Call Anil Saran</strong><span>+91 63672 35277</span></a>
-            <a href="tel:+919664361414"><strong>Call Mahesh Khawa</strong><span>+91 96643 61414</span></a>
-            <a href="https://wa.me/916367235277"><strong>WhatsApp Anil</strong><span>+91 63672 35277</span></a>
-            <a href="https://wa.me/919664361414"><strong>WhatsApp Mahesh</strong><span>+91 96643 61414</span></a>
+            <a href="tel:+919664361414"><strong>Call</strong><span>+91 96643 61414</span></a>
+            <a href="https://wa.me/919664361414"><strong>WhatsApp</strong><span>+91 96643 61414</span></a>
+            <a href="tel:+916367235277"><strong>Owner Contact</strong><span>Anil Saran: +91 63672 35277</span></a>
+            <a href="tel:+919664361414"><strong>Owner Contact</strong><span>Mahesh Khawa: +91 96643 61414</span></a>
             <a href="mailto:bookings@mahadevtravels.example"><strong>Email</strong><span>bookings@mahadevtravels.example</span></a>
             <a href="#top"><strong>Location</strong><span>Rajasthan, India</span></a>
             <a href="#booking"><strong>Working Hours</strong><span>24x7 booking desk</span></a>
-            <a href="tel:+916367235277"><strong>Emergency Support</strong><span>Anil Saran: +91 63672 35277 | Mahesh Khawa: +91 96643 61414</span></a>
+            <a href="tel:+919664361414"><strong>Emergency Support</strong><span>Mahesh Khawa: +91 96643 61414</span></a>
           </div>
           <div class="map-embed" role="img" aria-label="Stylized map of Rajasthan travel routes">
             <svg viewBox="0 0 740 420">
@@ -490,7 +596,7 @@
       </div>
       <div>
         <h3>Quick Links</h3>
-        <a href="#fleet">Fleet</a><a href="#packages">Packages</a><a href="#pricing">Pricing</a><a href="#booking">Book Now</a>
+        <a href="#fleet">Fleet</a><a href="#packages">Packages</a><a href="#pricing">Pricing</a><a href="#booking">Book Now</a><a href="#bookings">Bookings</a>
       </div>
       <div>
         <h3>Services</h3>
@@ -507,6 +613,12 @@
         <a href="#">Privacy</a><a href="#">Refund</a><a href="#">Terms</a>
       </div>
     </footer>
+
+    <div class="quick-lead-bar" aria-label="Quick booking actions">
+      <a href="#booking">Book</a>
+      <a href="tel:+919664361414">Call</a>
+      <a href="https://wa.me/919664361414" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
 
     <script src="./script.js" defer></script>
   </body>

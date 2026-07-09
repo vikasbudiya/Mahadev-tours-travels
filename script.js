@@ -441,24 +441,84 @@ function animateNumber(element, value) {
 }
 
 let wizardStep = 0;
+const BOOKINGS_STORAGE_KEY = "mahadevConfirmedBookings";
+
+function getBookingData() {
+  const form = document.querySelector("[data-booking-form]");
+  return form ? new FormData(form) : new FormData();
+}
+
+function getBookingId() {
+  return `MTT-${new Date().getFullYear()}-${String(Date.now()).slice(-6)}`;
+}
+
+function getBookingRows() {
+  const data = getBookingData();
+  const pickup = data.get("bookPickup") || "Pickup";
+  const destination = data.get("bookDestination") || "Destination";
+  return [
+    ["Customer", data.get("name") || "Guest"],
+    ["Mobile", data.get("phone") || "Pending"],
+    ["City / Area", data.get("city") || "Pending"],
+    ["Service", data.get("serviceType") || "Select service"],
+    ["Route", `${pickup} to ${destination}`],
+    ["Stops", data.get("stopsDetail") || "None"],
+    ["Trip Type", data.get("bookTripType") || "One Way"],
+    ["Pickup", `${data.get("date") || "Select date"} ${data.get("time") || ""}`.trim()],
+    ["Return", data.get("returnDate") || "Not required"],
+    ["Days", data.get("bookDays") || "1"],
+    ["Passengers", data.get("passengers") || "4"],
+    ["Luggage", `${data.get("luggage") || "0"} bags`],
+    ["Vehicle", data.get("bookVehicle") || "Innova Crysta"],
+    ["Comfort", data.get("comfortNeed") || "Standard clean car"],
+    ["Budget", data.get("budget") || "Best price required"],
+    ["Payment", data.get("payment") || "Pay after confirmation"],
+    ["Contact", data.get("contactPreference") || "WhatsApp"],
+    ["Coupon", data.get("coupon") || "None"],
+    ["Requests", data.get("requests") || "None"],
+    ["Booking ID", document.querySelector("[data-booking-summary]")?.dataset.bookingId || getBookingId()]
+  ];
+}
+
+function buildBookingMessage() {
+  return [
+    "New booking enquiry - Mahadev Tour & Travels",
+    ...getBookingRows().map(([label, value]) => `${label}: ${value}`)
+  ].join("\n");
+}
+
+function updateLeadActions() {
+  const message = encodeURIComponent(buildBookingMessage());
+  const primary = document.querySelector("[data-whatsapp-lead]");
+  const status = document.querySelector("[data-lead-status]");
+  if (primary) primary.href = `https://wa.me/919664361414?text=${message}`;
+  if (status) {
+    const form = document.querySelector("[data-booking-form]");
+    const requiredReady = form ? [...form.querySelectorAll("[required]")].every((field) => field.type === "checkbox" ? field.checked : field.value.trim()) : false;
+    status.textContent = requiredReady
+      ? "Ready to send. Use WhatsApp, copy details, or print the summary."
+      : "Complete the required fields to prepare a WhatsApp enquiry.";
+    status.classList.toggle("ready", requiredReady);
+  }
+}
 
 function updateBookingSummary() {
-  const form = document.querySelector("[data-booking-form]");
   const output = document.querySelector("[data-booking-summary]");
-  if (!form || !output) return;
-  const data = new FormData(form);
-  const rows = [
-    ["Customer", data.get("name") || "Guest"],
-    ["Phone", data.get("phone") || "Pending"],
-    ["Route", `${data.get("bookPickup") || "Pickup"} to ${data.get("bookDestination") || "Destination"}`],
-    ["Date & Time", `${data.get("date") || "Select date"} ${data.get("time") || ""}`],
-    ["Passengers", data.get("passengers") || "4"],
-    ["Vehicle", data.get("bookVehicle") || "Innova Crysta"],
-    ["Coupon", data.get("coupon") || "None"],
-    ["Payment", data.get("payment") || "UPI"],
-    ["Booking ID", "MTT-2407-118"]
-  ];
+  if (!output) return;
+  if (!output.dataset.bookingId) output.dataset.bookingId = getBookingId();
+  const rows = getBookingRows();
   output.innerHTML = rows.map(([label, value]) => `<div class="summary-row"><span>${label}</span><strong>${value}</strong></div>`).join("");
+  updateLeadActions();
+}
+
+function validateCurrentStep() {
+  const current = document.querySelector(`.wizard-step[data-step="${wizardStep}"]`);
+  if (!current) return true;
+  const fields = [...current.querySelectorAll("input, select, textarea")];
+  const invalid = fields.find((field) => !field.checkValidity());
+  if (!invalid) return true;
+  invalid.reportValidity();
+  return false;
 }
 
 function updateWizard(direction) {
@@ -475,6 +535,114 @@ function updateWizard(direction) {
   if (prev) prev.style.visibility = wizardStep === 0 ? "hidden" : "visible";
   if (next) next.textContent = wizardStep === steps.length - 1 ? "Confirm Booking" : "Next";
   updateBookingSummary();
+}
+
+function handleNextWizard() {
+  const steps = [...document.querySelectorAll(".wizard-step")];
+  if (!validateCurrentStep()) return;
+  if (wizardStep < steps.length - 1) {
+    updateWizard(1);
+    return;
+  }
+  const status = document.querySelector("[data-lead-status]");
+  updateBookingSummary();
+  saveConfirmedBooking();
+  if (status) {
+    status.textContent = "Booking confirmed and saved below. Send it on WhatsApp for the fastest response.";
+    status.classList.add("ready");
+  }
+}
+
+function getStoredBookings() {
+  try {
+    return JSON.parse(localStorage.getItem(BOOKINGS_STORAGE_KEY) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function setStoredBookings(bookings) {
+  try {
+    localStorage.setItem(BOOKINGS_STORAGE_KEY, JSON.stringify(bookings));
+  } catch {
+    // Storage can be blocked in private browsing; the booking summary still remains visible.
+  }
+}
+
+function saveConfirmedBooking() {
+  const rows = getBookingRows();
+  const bookingId = rows.find(([label]) => label === "Booking ID")?.[1] || getBookingId();
+  const booking = {
+    id: bookingId,
+    createdAt: new Date().toISOString(),
+    rows
+  };
+  const existing = getStoredBookings().filter((item) => item.id !== bookingId);
+  setStoredBookings([booking, ...existing].slice(0, 30));
+  renderConfirmedBookings();
+}
+
+function renderConfirmedBookings() {
+  const list = document.querySelector("[data-confirmed-bookings]");
+  const count = document.querySelector("[data-booking-count]");
+  if (!list) return;
+  const bookings = getStoredBookings();
+  if (count) count.textContent = `${bookings.length} booking${bookings.length === 1 ? "" : "s"}`;
+  if (!bookings.length) {
+    list.innerHTML = `
+      <article class="booking-empty">
+        <h3>No confirmed bookings yet</h3>
+        <p>Complete the booking form and click Confirm Booking. Saved bookings will appear here for follow-up.</p>
+      </article>
+    `;
+    return;
+  }
+  list.innerHTML = bookings.map((booking) => {
+    const pick = (label) => booking.rows.find(([key]) => key === label)?.[1] || "";
+    const created = new Date(booking.createdAt).toLocaleString("en-IN", {
+      dateStyle: "medium",
+      timeStyle: "short"
+    });
+    const message = encodeURIComponent([
+      "Confirmed booking - Mahadev Tour & Travels",
+      ...booking.rows.map(([label, value]) => `${label}: ${value}`)
+    ].join("\n"));
+    return `
+      <article class="saved-booking-card">
+        <div>
+          <span>${booking.id}</span>
+          <h3>${pick("Customer")} | ${pick("Vehicle")}</h3>
+          <p>${pick("Service")} | ${pick("Route")}</p>
+        </div>
+        <div class="saved-booking-meta">
+          <span>${created}</span>
+          <span>${pick("Pickup")}</span>
+          <span>${pick("Mobile")}</span>
+        </div>
+        <div class="saved-booking-actions">
+          <a href="tel:+919664361414">Call</a>
+          <a href="https://wa.me/919664361414?text=${message}" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function prefillBooking(service, vehicle) {
+  const serviceSelect = document.querySelector("[name='serviceType']");
+  const vehicleSelect = document.querySelector("[name='bookVehicle']");
+  if (serviceSelect && service) {
+    [...serviceSelect.options].forEach((option) => {
+      option.selected = option.textContent === service;
+    });
+  }
+  if (vehicleSelect && vehicle) {
+    [...vehicleSelect.options].forEach((option) => {
+      option.selected = option.textContent === vehicle;
+    });
+  }
+  updateBookingSummary();
+  document.querySelector("#booking")?.scrollIntoView({ behavior: "smooth" });
 }
 
 function initTilt() {
@@ -614,8 +782,29 @@ function initThemeAndLanguage() {
 function initEvents() {
   document.querySelector("[data-fare-form]")?.addEventListener("input", updateFare);
   document.querySelector("[data-booking-form]")?.addEventListener("input", updateBookingSummary);
-  document.querySelector("[data-next-step]")?.addEventListener("click", () => updateWizard(1));
+  document.querySelector("[data-next-step]")?.addEventListener("click", handleNextWizard);
   document.querySelector("[data-prev-step]")?.addEventListener("click", () => updateWizard(-1));
+  document.querySelector("[data-copy-booking]")?.addEventListener("click", async () => {
+    const status = document.querySelector("[data-lead-status]");
+    const text = buildBookingMessage();
+    try {
+      await navigator.clipboard.writeText(text);
+      if (status) {
+        status.textContent = "Booking details copied. Paste them into WhatsApp or your records.";
+        status.classList.add("ready");
+      }
+    } catch {
+      if (status) status.textContent = "Copy blocked by browser. Use WhatsApp or select the summary manually.";
+    }
+  });
+  document.querySelector("[data-print-booking]")?.addEventListener("click", () => {
+    updateBookingSummary();
+    window.print();
+  });
+  document.querySelector("[data-clear-bookings]")?.addEventListener("click", () => {
+    setStoredBookings([]);
+    renderConfirmedBookings();
+  });
   document.querySelector("[data-sound-toggle]")?.addEventListener("click", (event) => {
     const pressed = event.currentTarget.getAttribute("aria-pressed") === "true";
     event.currentTarget.setAttribute("aria-pressed", String(!pressed));
@@ -646,14 +835,9 @@ function initEvents() {
   });
   document.addEventListener("click", (event) => {
     const book = event.target.closest("[data-book-vehicle]");
-    if (!book) return;
-    const select = document.querySelector("[name='bookVehicle']");
-    if (select) {
-      [...select.options].forEach((option) => {
-        option.selected = option.textContent === book.dataset.bookVehicle;
-      });
-      updateBookingSummary();
-      document.querySelector("#booking")?.scrollIntoView({ behavior: "smooth" });
+    const service = event.target.closest("[data-book-service]");
+    if (book || service) {
+      prefillBooking(service?.dataset.bookService, book?.dataset.bookVehicle || service?.dataset.bookVehicle);
     }
   });
 }
@@ -683,6 +867,7 @@ setDefaultDate();
 updateFare();
 updateWizard(0);
 updateBookingSummary();
+renderConfirmedBookings();
 initTilt();
 initParticles();
 initObservers();
