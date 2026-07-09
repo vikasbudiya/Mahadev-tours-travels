@@ -2534,7 +2534,8 @@ textarea:focus {
   }
 
   .road-wrap {
-    width: 118vw;
+    width: 100%;
+    max-width: 100%;
     height: 42%;
     bottom: -4%;
   }
@@ -3082,6 +3083,297 @@ textarea:focus {
   .nav-links,
   .mobile-menu-actions {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    position: relative;
+  }
+
+  main,
+  section,
+  .hero,
+  .hero-content,
+  .section,
+  .metric-band,
+  .footer {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .section,
+  .metric-band,
+  .footer,
+  .nav-shell,
+  .booking-layout,
+  .fare-layout,
+  .contact-layout,
+  .ai-layout,
+  .dashboard-grid,
+  .fleet-grid,
+  .package-grid,
+  .gallery-grid,
+  .review-rail,
+  .quick-lead-bar {
+    overflow-x: clip;
+  }
+
+  .section-heading,
+  .section-heading h2,
+  .section-heading p,
+  .vehicle-card,
+  .package-card,
+  .service-card,
+  .revenue-card,
+  .review-card,
+  .dashboard-panel,
+  .booking-wizard,
+  .booking-summary,
+  .tracking-board,
+  .fare-form,
+  .fare-output,
+  .contact-card,
+  .footer {
+    min-width: 0;
+  }
+
+  .section-heading h2,
+  .vehicle-card h3,
+  .package-card h3,
+  .service-card h3,
+  .revenue-card h3,
+  .dashboard-panel h3,
+  .footer h3 {
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  .hero {
+    min-height: clamp(560px, 92svh, 720px);
+    width: 100%;
+    place-items: start stretch;
+    padding: clamp(38px, 11vw, 72px) clamp(12px, 4.5vw, 24px) clamp(32px, 9vw, 58px);
+  }
+
+  .hero-visual,
+  .sky-gradient {
+    overflow: hidden;
+  }
+
+  .hero-content {
+    width: 100%;
+    max-width: 28rem;
+    padding-top: 0;
+  }
+
+  .eyebrow {
+    max-width: 100%;
+    min-height: 26px;
+    padding: 0 9px;
+    font-size: clamp(0.62rem, 2.2vw, 0.76rem);
+    line-height: 1.2;
+    white-space: normal;
+  }
+
+  .hero h1 {
+    width: 100%;
+    max-width: 10.8ch;
+    margin: clamp(12px, 4vw, 20px) 0 clamp(9px, 3vw, 14px);
+    font-size: clamp(2.35rem, 12vw, 4.4rem);
+    line-height: 0.96;
+    letter-spacing: 0;
+    text-wrap: balance;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+
+  .hero p {
+    width: 100%;
+    max-width: 21rem;
+    font-size: clamp(0.94rem, 3.6vw, 1.14rem);
+    line-height: 1.45;
+  }
+
+  .hero-actions {
+    width: 100%;
+    max-width: 23rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: clamp(16px, 5vw, 24px);
+  }
+
+  .hero-actions .button {
+    width: 100%;
+    min-width: 0;
+    min-height: 38px;
+    padding: 0 8px;
+    font-size: clamp(0.74rem, 2.8vw, 0.86rem);
+    white-space: normal;
+    text-align: center;
+  }
+
+  .button,
+  .nav-links a,
+  .mobile-menu-actions a,
+  .quick-lead-bar a,
+  .card-actions button,
+  .confirmation-tools button,
+  .bookings-toolbar button {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-tools {
+    width: 100%;
+    max-width: 23rem;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .sound-toggle {
+    min-width: 0;
+    min-height: 34px;
+    padding: 0 10px;
+    font-size: clamp(0.72rem, 2.6vw, 0.82rem);
+    white-space: normal;
+  }
+
+  .trust-strip {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .trust-strip span {
+    flex: 1 1 8rem;
+    min-width: 0;
+    min-height: 30px;
+    padding: 0 8px;
+    font-size: clamp(0.68rem, 2.5vw, 0.78rem);
+    justify-content: center;
+    text-align: center;
+  }
+
+  .shiva-aura {
+    top: 16%;
+    right: -18%;
+    width: clamp(120px, 36vw, 210px);
+  }
+
+  .cloud {
+    width: clamp(120px, 36vw, 190px);
+    height: clamp(40px, 12vw, 58px);
+  }
+
+  .cloud-one {
+    left: -32%;
+  }
+
+  .cloud-two {
+    left: 26%;
+    width: clamp(120px, 34vw, 180px);
+  }
+
+  .cloud-three {
+    left: 64%;
+    width: clamp(130px, 36vw, 190px);
+  }
+
+  .mountain {
+    left: -4%;
+    right: -4%;
+    bottom: 23%;
+    height: 30%;
+  }
+
+  .mountain-back {
+    transform: translateY(-30px) scale(1.02);
+  }
+
+  .road-wrap {
+    left: 50%;
+    bottom: -4%;
+    width: 100%;
+    max-width: 100%;
+    height: 42%;
+    transform: translateX(-50%);
+  }
+
+  .hero-car {
+    width: clamp(178px, 55vw, 310px);
+    max-width: 72%;
+  }
+
+  .quick-lead-bar {
+    left: 8px;
+    right: 8px;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    width: auto;
+    max-width: calc(100% - 16px);
+    transform: none;
+  }
+
+  .bird,
+  .bird::after {
+    width: 34px;
+    height: 12px;
+  }
+}
+
+@media (max-width: 412px) {
+  .hero {
+    min-height: clamp(540px, 90svh, 660px);
+    padding-inline: 10px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero h1 {
+    max-width: 10.4ch;
+    font-size: clamp(2.15rem, 11.2vw, 3.25rem);
+  }
+
+  .hero p,
+  .hero-actions,
+  .hero-tools {
+    max-width: 100%;
+  }
+
+  .hero-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 340px) {
+  .hero {
+    min-height: 530px;
+    padding-inline: 8px;
+  }
+
+  .hero h1 {
+    max-width: 10.2ch;
+    font-size: clamp(2rem, 10.8vw, 2.8rem);
+  }
+
+  .hero-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .trust-strip span {
+    flex-basis: 100%;
   }
 }
 
