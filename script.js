@@ -733,11 +733,14 @@ function initObservers() {
 function initNavigation() {
   const toggle = document.querySelector("[data-menu-toggle]");
   const nav = document.querySelector("[data-nav]");
-  toggle?.addEventListener("click", () => {
+  
+  toggle?.addEventListener("click", (event) => {
+    event.stopPropagation();
     const open = nav.classList.toggle("open");
     document.body.classList.toggle("menu-open", open);
     toggle.setAttribute("aria-expanded", String(open));
   });
+
   nav?.addEventListener("click", (event) => {
     if (event.target.tagName === "A") {
       nav.classList.remove("open");
@@ -745,6 +748,20 @@ function initNavigation() {
       toggle?.setAttribute("aria-expanded", "false");
     }
   });
+
+  // Close navigation menu when tapping outside of it (the backdrop overlay)
+  document.addEventListener("click", (event) => {
+    if (nav && nav.classList.contains("open")) {
+      const clickedOutsideNav = !nav.contains(event.target);
+      const clickedOutsideToggle = toggle && !toggle.contains(event.target);
+      if (clickedOutsideNav && clickedOutsideToggle) {
+        nav.classList.remove("open");
+        document.body.classList.remove("menu-open");
+        toggle?.setAttribute("aria-expanded", "false");
+      }
+    }
+  });
+
 
   const sections = [...document.querySelectorAll("main section[id]")];
   const links = [...document.querySelectorAll(".nav-links a")];
